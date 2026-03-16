@@ -1,0 +1,169 @@
+    <label for="Type_Transaction">Type_Transaction</label>
+    <select name="Type_Transaction" id="Type_Transaction" required>
+      <option value="">-- Choisir Type_Transaction --</option>
+      <option value="VIREMENT">VIREMENT</option>
+      <option value="CHEQUE">CHEQUE</option>
+      <option value="PRELEVEMENT">PRELEVEMENT</option>
+      <option value="ESPECES">ESPECES</option>
+      <option value="VIREMENT MASSA">VIREMENT MASSA</option>
+    </select>
+
+    <label for="Secteur_Activite">Secteur_Activite</label>
+    <select name="Secteur_Activite" id="Secteur_Activite" required>
+      <option value="">-- Choisir Secteur_Activite --</option>
+      <option value="SANTE HUMAINE ET ACTION SOCIALE">SANTE HUMAINE ET ACTION SOCIALE</option>
+      <option value="ENSEIGNEMENT">ENSEIGNEMENT</option>
+      <option value="HEBERGEMENT ET RESTAURATION">HEBERGEMENT ET RESTAURATION</option>
+      <option value="AGRICULTURE, SYLVICULTURE ET PECHE">AGRICULTURE, SYLVICULTURE ET PECHE</option>
+      <option value="INDUSTRIE MANUFACTURIERE">INDUSTRIE MANUFACTURIERE</option>
+      <option value="ACTIVITES FINANCIERES ET D'ASSURANCE">ACTIVITES FINANCIERES ET D'ASSURANCE</option>
+      <option value="ACTIVITES IMMOBILIERES">ACTIVITES IMMOBILIERES</option>
+      <option value="CONSTRUCTION">CONSTRUCTION</option>
+      <option value="ARTS, SPECTACLES ET ACTIVITES RECREATIVES">ARTS, SPECTACLES ET ACTIVITES RECREATIVES</option>
+      <option value="INFORMATION ET COMMUNICATION">INFORMATION ET COMMUNICATION</option>
+      <option value="TRANSPORTS ET ENTREPOSAGE">TRANSPORTS ET ENTREPOSAGE</option>
+      <option value="COMMERCE; REPARATION D'AUTOMOBILES ET DE MOTOCYCLES">COMMERCE; REPARATION D'AUTOMOBILES ET DE MOTOCYCLES</option>
+      <option value="ADMINISTRATION PUBLIQUE">ADMINISTRATION PUBLIQUE</option>
+      <option value="ACTIVITES SPECIALISEES, SCIENTIFIQUES ET TECHNIQUES">ACTIVITES SPECIALISEES, SCIENTIFIQUES ET TECHNIQUES</option>
+      <option value="AUTRES ACTIVITES DE SERVICES">AUTRES ACTIVITES DE SERVICES</option>
+      <option value="ACTIVITES DE SERVICES ADMINISTRATIFS ET DE SOUTIEN">ACTIVITES DE SERVICES ADMINISTRATIFS ET DE SOUTIEN</option>
+    </select>
+
+    <label for="Sous_Secteur_Activite">Sous_Secteur_Activite</label>
+    <select name="Sous_Secteur_Activite" id="Sous_Secteur_Activite" required>
+      <option value="">-- Choisir Sous_Secteur_Activite --</option>
+      <option value="SERVICES RELATIFS AUX BATIMENTS ET AMENAGEMENT PAYSAGER">SERVICES RELATIFS AUX BATIMENTS ET AMENAGEMENT PAYSAGER</option>
+      <option value="ADMINISTRATION PUBLIQUE ET DEFENSE; SECURITE SOCIALE OBLIGATOIRE">ADMINISTRATION PUBLIQUE ET DEFENSE; SECURITE SOCIALE OBLIGATOIRE</option>
+      <option value="FABRICATION DE PRODUITS METALLIQUES, À L?EXCEPTION DES MACHINES ET DES EQUIPEMENTS">FABRICATION DE PRODUITS METALLIQUES, À L?EXCEPTION DES MACHINES ET DES EQUIPEMENTS</option>
+      <option value="HEBERGEMENT">HEBERGEMENT</option>
+      <option value="SERVICES D'INFORMATION">SERVICES D'INFORMATION</option>
+      <option value="ACTIVITES DE LOCATION ET LOCATION BAIL">ACTIVITES DE LOCATION ET LOCATION BAIL</option>
+      <option value="ACTIVITES POUR LA SANTE HUMAINE">ACTIVITES POUR LA SANTE HUMAINE</option>
+      <option value="COMMERCE DE GROS, À L'EXCEPTION DES AUTOMOBILES ET DES MOTOCYCLES">COMMERCE DE GROS, À L'EXCEPTION DES AUTOMOBILES ET DES MOTOCYCLES</option>
+      <option value="TRAVAUX DE CONSTRUCTION SPECIALISES">TRAVAUX DE CONSTRUCTION SPECIALISES</option>
+      <option value="ACTIVITES D'ARCHITECTURE ET D'INGENIERIE; ACTIVITES DE CONTROLE ET ANALYSES TECHNIQUES">ACTIVITES D'ARCHITECTURE ET D'INGENIERIE; ACTIVITES DE CONTROLE ET ANALYSES TECHNIQUES</option>
+      <option value="ASSURANCE">ASSURANCE</option>
+      <option value="INDUSTRIE DE L'HABILLEMENT">INDUSTRIE DE L'HABILLEMENT</option>
+      <option value="PUBLICITE ET ETUDES DE MARCHE">PUBLICITE ET ETUDES DE MARCHE</option>
+      <option value="AUTRES INDUSTRIES MANUFACTURIERES">AUTRES INDUSTRIES MANUFACTURIERES</option>
+      <option value="ENSEIGNEMENT">ENSEIGNEMENT</option>
+      <option value="FABRICATION D'AUTRES PRODUITS MINERAUX NON METALLIQUES">FABRICATION D'AUTRES PRODUITS MINERAUX NON METALLIQUES</option>
+      <option value="ACTIVITES DES SERVICES FINANCIERS, HORS ASSURANCE ET CAISSES DE RETRAITE">ACTIVITES DES SERVICES FINANCIERS, HORS ASSURANCE ET CAISSES DE RETRAITE</option>
+      <option value="INDUSTRIE AUTOMOBILE">INDUSTRIE AUTOMOBILE</option>
+      <option value="ACTIVITES ADMINISTRATIVES ET AUTRES ACTIVITES DE SOUTIEN AUX ENTREPRISES">ACTIVITES ADMINISTRATIVES ET AUTRES ACTIVITES DE SOUTIEN AUX ENTREPRISES</option>
+    </select>
+
+    <label for="activite_economique">activite_economique</label>
+    <select name="activite_economique" id="activite_economique" required>
+      <option value="">-- Choisir activite_economique --</option>
+      <option value="AQUACULTURE EN MER">AQUACULTURE EN MER</option>
+      <option value="ACTIVITE DES MEDECINS SPECIALISTES">ACTIVITE DES MEDECINS SPECIALISTES</option>
+      <option value="COMMERCE D'AUTRES VEHICULES AUTOMOBILES">COMMERCE D'AUTRES VEHICULES AUTOMOBILES</option>
+      <option value="ACTIVITES DES SYNDICATS DE SALARIES">ACTIVITES DES SYNDICATS DE SALARIES</option>
+      <option value="ACTIVITES DE CENTRES D'APPELS">ACTIVITES DE CENTRES D'APPELS</option>
+      <option value="PRODUCTION D'ELECTRICITE">PRODUCTION D'ELECTRICITE</option>
+      <option value="AUTRES SERVICES DE RESTAURATION">AUTRES SERVICES DE RESTAURATION</option>
+      <option value="FABRICATION INDUSRIELLE DE LINGE DOMESTIQUE, D'ARTICLES D'AMEUBLEMENT ET DE LITERIE">FABRICATION INDUSRIELLE DE LINGE DOMESTIQUE, D'ARTICLES D'AMEUBLEMENT ET DE LITERIE</option>
+      <option value="ACTIVITES DES AGENCES DE VOYAGE">ACTIVITES DES AGENCES DE VOYAGE</option>
+      <option value="AUTRES ACTIVITES INFORMATIQUES">AUTRES ACTIVITES INFORMATIQUES</option>
+      <option value="ACTIVITE DES MEDECINS GENERALISTES">ACTIVITE DES MEDECINS GENERALISTES</option>
+      <option value="COMMERCE DE DETAIL DE PRODUITS PHARMACEUTIQUES EN MAGASIN SPECIALISE">COMMERCE DE DETAIL DE PRODUITS PHARMACEUTIQUES EN MAGASIN SPECIALISE</option>
+    </select>
+
+    <label for="Facteur_Economique">Facteur_Economique</label>
+    <select name="Facteur_Economique" id="Facteur_Economique" required>
+      <option value="">-- Choisir Facteur_Economique --</option>
+      <option value="POSITIF">POSITIF</option>
+      <option value="NEGATIF">NEGATIF</option>
+      <option value="NEUTRE">NEUTRE</option>
+    </select>
+
+    <label for="Segment_Client">Segment_Client</label>
+    <select name="Segment_Client" id="Segment_Client" required>
+      <option value="">-- Choisir Segment_Client --</option>
+      <option value="TPE">TPE</option>
+      <option value="PME">PME</option>
+      <option value="GRANDE ENTREPRISE">GRANDE ENTREPRISE</option>
+      <option value="PARTICULIER">PARTICULIER</option>
+      <option value="PROFESSIONNEL">PROFESSIONNEL</option>
+    </select>
+
+    <label for="secteur">secteur</label>
+    <select name="secteur" id="secteur" required>
+      <option value="">-- Choisir secteur --</option>
+      <option value="PRIVE">PRIVE</option>
+      <option value="PUBLIC">PUBLIC</option>
+      <option value="MIXTE">MIXTE</option>
+    </select>
+
+    <label for="Type_Produits_Bancaires">Type_Produits_Bancaires</label>
+    <select name="Type_Produits_Bancaires" id="Type_Produits_Bancaires" required>
+      <option value="">-- Choisir Type_Produits_Bancaires --</option>
+      <option value="COMPTE COURANT">COMPTE COURANT</option>
+      <option value="COMPTE EPARGNE">COMPTE EPARGNE</option>
+      <option value="COMPTE PROFESSIONNEL">COMPTE PROFESSIONNEL</option>
+      <option value="CARTE CREDIT">CARTE CREDIT</option>
+      <option value="CARTE DEBIT">CARTE DEBIT</option>
+      <option value="PRET">PRET</option>
+    </select>
+
+    <label for="Ville">Ville</label>
+    <select name="Ville" id="Ville" required>
+      <option value="">-- Choisir Ville --</option>
+      <option value="TUNIS">TUNIS</option>
+      <option value="SFAX">SFAX</option>
+      <option value="SOUSSE">SOUSSE</option>
+      <option value="NANTES">NANTES</option>
+      <option value="PARIS">PARIS</option>
+      <option value="LYON">LYON</option>
+      <option value="MARSEILLE">MARSEILLE</option>
+      <option value="YAOUNDE">YAOUNDE</option>
+      <option value="DOUALA">DOUALA</option>
+    </select>
+
+    <label for="Secteur_Activite_Beneficiaire">Secteur_Activite_Beneficiaire</label>
+    <select name="Secteur_Activite_Beneficiaire" id="Secteur_Activite_Beneficiaire" required>
+      <option value="">-- Choisir Secteur_Activite_Beneficiaire --</option>
+      <option value="SANTE HUMAINE ET ACTION SOCIALE">SANTE HUMAINE ET ACTION SOCIALE</option>
+      <option value="ENSEIGNEMENT">ENSEIGNEMENT</option>
+      <option value="HEBERGEMENT ET RESTAURATION">HEBERGEMENT ET RESTAURATION</option>
+      <option value="AGRICULTURE, SYLVICULTURE ET PECHE">AGRICULTURE, SYLVICULTURE ET PECHE</option>
+      <option value="INDUSTRIE MANUFACTURIERE">INDUSTRIE MANUFACTURIERE</option>
+    </select>
+
+    <label for="Sous_Secteur_Activite_Beneficiaire">Sous_Secteur_Activite_Beneficiaire</label>
+    <select name="Sous_Secteur_Activite_Beneficiaire" id="Sous_Secteur_Activite_Beneficiaire" required>
+      <option value="">-- Choisir Sous_Secteur_Activite_Beneficiaire --</option>
+      <option value="SERVICES RELATIFS AUX BATIMENTS ET AMENAGEMENT PAYSAGER">SERVICES RELATIFS AUX BATIMENTS ET AMENAGEMENT PAYSAGER</option>
+      <option value="ADMINISTRATION PUBLIQUE ET DEFENSE; SECURITE SOCIALE OBLIGATOIRE">ADMINISTRATION PUBLIQUE ET DEFENSE; SECURITE SOCIALE OBLIGATOIRE</option>
+      <option value="FABRICATION DE PRODUITS METALLIQUES, À L?EXCEPTION DES MACHINES ET DES EQUIPEMENTS">FABRICATION DE PRODUITS METALLIQUES, À L?EXCEPTION DES MACHINES ET DES EQUIPEMENTS</option>
+      <option value="HEBERGEMENT">HEBERGEMENT</option>
+    </select>
+
+    <label for="Secteur_Beneficiaire">Secteur_Beneficiaire</label>
+    <select name="Secteur_Beneficiaire" id="Secteur_Beneficiaire" required>
+      <option value="">-- Choisir Secteur_Beneficiaire --</option>
+      <option value="PRIVE">PRIVE</option>
+      <option value="PUBLIC">PUBLIC</option>
+      <option value="MIXTE">MIXTE</option>
+    </select>
+
+    <label for="Activite_Economique_Beneficiaire">Activite_Economique_Beneficiaire</label>
+    <select name="Activite_Economique_Beneficiaire" id="Activite_Economique_Beneficiaire" required>
+      <option value="">-- Choisir Activite_Economique_Beneficiaire --</option>
+      <option value="AQUACULTURE EN MER">AQUACULTURE EN MER</option>
+      <option value="ACTIVITE DES MEDECINS SPECIALISTES">ACTIVITE DES MEDECINS SPECIALISTES</option>
+      <option value="COMMERCE D'AUTRES VEHICULES AUTOMOBILES">COMMERCE D'AUTRES VEHICULES AUTOMOBILES</option>
+    </select>
+
+    <label for="ville_Benef">ville_Benef</label>
+    <select name="ville_Benef" id="ville_Benef" required>
+      <option value="">-- Choisir ville_Benef --</option>
+      <option value="TUNIS">TUNIS</option>
+      <option value="SFAX">SFAX</option>
+      <option value="SOUSSE">SOUSSE</option>
+      <option value="NANTES">NANTES</option>
+      <option value="PARIS">PARIS</option>
+      <option value="LYON">LYON</option>
+      <option value="YAOUNDE">YAOUNDE</option>
+    </select>

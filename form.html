@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STB Bank - Formulaire de détection de fraude</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #001f3f 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #007bff;
+        }
+
+        .header img {
+            max-width: 300px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.9em;
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        select, input {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-size: 14px;
+            color: #ffffff;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        select:hover, input:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #007bff;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #007bff;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        select option {
+            background: #001f3f;
+            color: #ffffff;
+        }
+
+        .button-container {
+            grid-column: span 2;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 123, 255, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-link a {
+            color: #7f8c8d;
+            text-decoration: none;
+            font-size: 1em;
+            transition: color 0.3s;
+        }
+
+        .back-link a:hover {
+            color: #007bff;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .button-container {
+                grid-column: span 1;
+            }
+            
+            .header h1 {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="logo-stb.png" alt="STB Bank Logo" onerror="this.style.display='none'">
+            <h1>🔍 ANALYSE DE TRANSACTION</h1>
+            <p>Remplissez le formulaire pour détecter les transactions suspectes</p>
+        </div>
+
+        <form action="/predict" method="POST" id="fraudForm">
+            <div class="form-grid">
+                <!-- Type_Transaction -->
+                <div class="form-group">
+                    <label for="Type_Transaction">📋 Type de transaction</label>
+                    <select name="Type_Transaction" id="Type_Transaction" required>
+                        <option value="">-- Sélectionnez un type --</option>
+                        <option value="VIREMENT">VIREMENT</option>
+                        <option value="CHEQUE">CHEQUE</option>
+                        <option value="PRELEVEMENT">PRELEVEMENT</option>
+                        <option value="ESPECES">ESPECES</option>
+                        <option value="VIREMENT MASSA">VIREMENT MASSA</option>
+                    </select>
+                </div>
+
+                <!-- Montant_Operation (input manuel) -->
+                <div class="form-group">
+                    <label for="Montant_Operation">💰 Montant de l'opération</label>
+                    <input type="number" name="Montant_Operation" id="Montant_Operation" step="0.01" min="0" placeholder="Ex: 15000.00" required>
+                </div>
+
+                <!-- Secteur_Activite -->
+                <div class="form-group">
+                    <label for="Secteur_Activite">🏭 Secteur d'activité (émetteur)</label>
+                    <select name="Secteur_Activite" id="Secteur_Activite" required>
+                        <option value="">-- Sélectionnez un secteur --</option>
+                        <option value="SANTE HUMAINE ET ACTION SOCIALE">SANTE HUMAINE ET ACTION SOCIALE</option>
+                        <option value="ENSEIGNEMENT">ENSEIGNEMENT</option>
+                        <option value="HEBERGEMENT ET RESTAURATION">HEBERGEMENT ET RESTAURATION</option>
+                        <option value="AGRICULTURE, SYLVICULTURE ET PECHE">AGRICULTURE, SYLVICULTURE ET PECHE</option>
+                        <option value="INDUSTRIE MANUFACTURIERE">INDUSTRIE MANUFACTURIERE</option>
+                        <option value="ACTIVITES FINANCIERES ET D'ASSURANCE">ACTIVITES FINANCIERES ET D'ASSURANCE</option>
+                    </select>
+                </div>
+
+                <!-- Sous_Secteur_Activite -->
+                <div class="form-group">
+                    <label for="Sous_Secteur_Activite">🔧 Sous-secteur (émetteur)</label>
+                    <select name="Sous_Secteur_Activite" id="Sous_Secteur_Activite" required>
+                        <option value="">-- Sélectionnez un sous-secteur --</option>
+                        <option value="SERVICES RELATIFS AUX BATIMENTS ET AMENAGEMENT PAYSAGER">SERVICES RELATIFS AUX BATIMENTS ET AMENAGEMENT PAYSAGER</option>
+                        <option value="ADMINISTRATION PUBLIQUE ET DEFENSE; SECURITE SOCIALE OBLIGATOIRE">ADMINISTRATION PUBLIQUE ET DEFENSE; SECURITE SOCIALE OBLIGATOIRE</option>
+                        <option value="FABRICATION DE PRODUITS METALLIQUES, À L?EXCEPTION DES MACHINES ET DES EQUIPEMENTS">FABRICATION DE PRODUITS METALLIQUES, À L?EXCEPTION DES MACHINES ET DES EQUIPEMENTS</option>
+                    </select>
+                </div>
+
+                <!-- activite_economique -->
+                <div class="form-group full-width">
+                    <label for="activite_economique">📊 Activité économique (émetteur)</label>
+                    <select name="activite_economique" id="activite_economique" required>
+                        <option value="">-- Sélectionnez une activité économique --</option>
+                        <option value="AQUACULTURE EN MER">AQUACULTURE EN MER</option>
+                        <option value="ACTIVITE DES MEDECINS SPECIALISTES">ACTIVITE DES MEDECINS SPECIALISTES</option>
+                        <option value="COMMERCE D'AUTRES VEHICULES AUTOMOBILES">COMMERCE D'AUTRES VEHICULES AUTOMOBILES</option>
+                        <option value="ACTIVITES DE CENTRES D'APPELS">ACTIVITES DE CENTRES D'APPELS</option>
+                        <option value="PRODUCTION D'ELECTRICITE">PRODUCTION D'ELECTRICITE</option>
+                    </select>
+                </div>
+
+                <!-- Facteur_Economique -->
+                <div class="form-group">
+                    <label for="Facteur_Economique">📈 Facteur économique</label>
+                    <select name="Facteur_Economique" id="Facteur_Economique" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="POSITIF">POSITIF</option>
+                        <option value="NEGATIF">NEGATIF</option>
+                        <option value="NEUTRE">NEUTRE</option>
+                    </select>
+                </div>
+
+                <!-- Segment_Client -->
+                <div class="form-group">
+                    <label for="Segment_Client">👥 Segment client</label>
+                    <select name="Segment_Client" id="Segment_Client" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="TPE">TPE</option>
+                        <option value="PME">PME</option>
+                        <option value="GRANDE ENTREPRISE">GRANDE ENTREPRISE</option>
+                        <option value="PARTICULIER">PARTICULIER</option>
+                        <option value="PROFESSIONNEL">PROFESSIONNEL</option>
+                    </select>
+                </div>
+
+                <!-- secteur -->
+                <div class="form-group">
+                    <label for="secteur">🏛️ Secteur (public/privé)</label>
+                    <select name="secteur" id="secteur" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="PRIVE">PRIVE</option>
+                        <option value="PUBLIC">PUBLIC</option>
+                        <option value="MIXTE">MIXTE</option>
+                    </select>
+                </div>
+
+                <!-- Type_Produits_Bancaires -->
+                <div class="form-group">
+                    <label for="Type_Produits_Bancaires">💳 Type de produit</label>
+                    <select name="Type_Produits_Bancaires" id="Type_Produits_Bancaires" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="COMPTE COURANT">COMPTE COURANT</option>
+                        <option value="COMPTE EPARGNE">COMPTE EPARGNE</option>
+                        <option value="COMPTE PROFESSIONNEL">COMPTE PROFESSIONNEL</option>
+                        <option value="CARTE CREDIT">CARTE CREDIT</option>
+                        <option value="PRET">PRET</option>
+                    </select>
+                </div>
+
+                <!-- Ville -->
+                <div class="form-group">
+                    <label for="Ville">📍 Ville (émetteur)</label>
+                    <select name="Ville" id="Ville" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="TUNIS">TUNIS</option>
+                        <option value="SFAX">SFAX</option>
+                        <option value="SOUSSE">SOUSSE</option>
+                        <option value="PARIS">PARIS</option>
+                        <option value="LYON">LYON</option>
+                        <option value="YAOUNDE">YAOUNDE</option>
+                    </select>
+                </div>
+
+                <!-- Secteur_Activite_Beneficiaire -->
+                <div class="form-group">
+                    <label for="Secteur_Activite_Beneficiaire">🏭 Secteur (bénéficiaire)</label>
+                    <select name="Secteur_Activite_Beneficiaire" id="Secteur_Activite_Beneficiaire" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="SANTE HUMAINE ET ACTION SOCIALE">SANTE HUMAINE ET ACTION SOCIALE</option>
+                        <option value="ENSEIGNEMENT">ENSEIGNEMENT</option>
+                        <option value="HEBERGEMENT ET RESTAURATION">HEBERGEMENT ET RESTAURATION</option>
+                    </select>
+                </div>
+
+                <!-- Sous_Secteur_Activite_Beneficiaire -->
+                <div class="form-group">
+                    <label for="Sous_Secteur_Activite_Beneficiaire">🔧 Sous-secteur (bénéficiaire)</label>
+                    <select name="Sous_Secteur_Activite_Beneficiaire" id="Sous_Secteur_Activite_Beneficiaire" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="SERVICES RELATIFS AUX BATIMENTS ET AMENAGEMENT PAYSAGER">SERVICES RELATIFS AUX BATIMENTS ET AMENAGEMENT PAYSAGER</option>
+                        <option value="ADMINISTRATION PUBLIQUE ET DEFENSE; SECURITE SOCIALE OBLIGATOIRE">ADMINISTRATION PUBLIQUE ET DEFENSE; SECURITE SOCIALE OBLIGATOIRE</option>
+                    </select>
+                </div>
+
+                <!-- Secteur_Beneficiaire -->
+                <div class="form-group">
+                    <label for="Secteur_Beneficiaire">🏛️ Secteur (bénéficiaire)</label>
+                    <select name="Secteur_Beneficiaire" id="Secteur_Beneficiaire" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="PRIVE">PRIVE</option>
+                        <option value="PUBLIC">PUBLIC</option>
+                        <option value="MIXTE">MIXTE</option>
+                    </select>
+                </div>
+
+                <!-- Activite_Economique_Beneficiaire -->
+                <div class="form-group full-width">
+                    <label for="Activite_Economique_Beneficiaire">📊 Activité économique (bénéficiaire)</label>
+                    <select name="Activite_Economique_Beneficiaire" id="Activite_Economique_Beneficiaire" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="AQUACULTURE EN MER">AQUACULTURE EN MER</option>
+                        <option value="ACTIVITE DES MEDECINS SPECIALISTES">ACTIVITE DES MEDECINS SPECIALISTES</option>
+                        <option value="COMMERCE D'AUTRES VEHICULES AUTOMOBILES">COMMERCE D'AUTRES VEHICULES AUTOMOBILES</option>
+                    </select>
+                </div>
+
+                <!-- ville_Benef -->
+                <div class="form-group">
+                    <label for="ville_Benef">📍 Ville (bénéficiaire)</label>
+                    <select name="ville_Benef" id="ville_Benef" required>
+                        <option value="">-- Sélectionnez --</option>
+                        <option value="TUNIS">TUNIS</option>
+                        <option value="SFAX">SFAX</option>
+                        <option value="SOUSSE">SOUSSE</option>
+                        <option value="PARIS">PARIS</option>
+                        <option value="YAOUNDE">YAOUNDE</option>
+                    </select>
+                </div>
+
+                <!-- Anciennete_Compte (input) -->
+                <div class="form-group">
+                    <label for="Anciennete_Compte">📅 Ancienneté compte (années)</label>
+                    <input type="number" name="Anciennete_Compte" id="Anciennete_Compte" step="0.1" min="0" placeholder="Ex: 5.5" required>
+                </div>
+
+                <!-- Frequence_Transactions (input) -->
+                <div class="form-group">
+                    <label for="Frequence_Transactions">🔄 Fréquence transactions (par mois)</label>
+                    <input type="number" name="Frequence_Transactions" id="Frequence_Transactions" min="0" placeholder="Ex: 50" required>
+                </div>
+
+                <!-- capital_b (input) -->
+                <div class="form-group">
+                    <label for="capital_b">💰 Capital (bénéficiaire)</label>
+                    <input type="number" name="capital_b" id="capital_b" step="0.01" min="0" placeholder="Ex: 100000" required>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button type="submit">🔎 ANALYSER LA TRANSACTION</button>
+            </div>
+        </form>
+
+        <div class="back-link">
+            <a href="index.html">← Retour à l'accueil</a>
+        </div>
+    </div>
+
+    <script>
+        // Validation du formulaire avant envoi
+        document.getElementById('fraudForm').addEventListener('submit', function(e) {
+            const montant = document.getElementById('Montant_Operation').value;
+            if (montant <= 0) {
+                e.preventDefault();
+                alert('Le montant doit être supérieur à 0');
+            }
+        });
+    </script>
+</body>
+</html>
